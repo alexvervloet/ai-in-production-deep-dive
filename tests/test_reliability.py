@@ -23,6 +23,14 @@ from prod.providers import (  # noqa: E402
 )
 
 
+class _Request:
+    """The request side of the stand-in. Newer openai 3.x releases scrub auth
+    headers from the request an error carries, so the request needs headers."""
+
+    def __init__(self):
+        self.headers = {}
+
+
 class _Response:
     """What the SDK error constructors read from a response, and nothing else.
 
@@ -33,7 +41,9 @@ class _Response:
     def __init__(self, status, headers=None):
         self.status_code = status
         self.headers = {k.lower(): v for k, v in (headers or {}).items()}
-        self.request = None
+        self.request = _Request()
+        self.history = []
+        self.next_request = None
 
 
 def _response(status, headers=None):
