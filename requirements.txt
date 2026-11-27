@@ -13,4 +13,4 @@ python-dotenv>=1.0.0,<2
 openai>=3.0,<4
 
 # Anthropic: used when PROVIDER=claude.
-anthropic>=1.0,<2
+anthropic>=2.0,<3
